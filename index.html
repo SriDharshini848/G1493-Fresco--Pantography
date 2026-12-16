@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#251a16">
+    <meta name="description" content="Restore a Renaissance dome one carefully traced fresco at a time.">
+    <title>G1493: Fresco Pantograph</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <main class="game-shell">
+      <header class="masthead">
+        <a id="home-link" class="wordmark" href="#" aria-label="Fresco Pantograph home">
+          <span class="seal" aria-hidden="true">✦</span>
+          <span><strong>G1493</strong><small>FRESCO PANTOGRAPH</small></span>
+        </a>
+        <div class="header-note"><span class="status-dot"></span> FLORENCE · ANNO DOMINI 1493</div>
+        <button id="sound-button" class="icon-button" type="button" aria-label="Turn sound off" title="Toggle sound">♫ <span>Sound on</span></button>
+      </header>
+
+      <section class="game-layout" aria-label="Fresco Pantograph game">
+        <div class="canvas-frame">
+          <canvas id="game-canvas" width="1100" height="650" aria-label="Game board. Use WASD or arrow keys to move, and drag to trace."></canvas>
+        </div>
+        <aside class="control-panel">
+          <div class="panel-heading">
+            <span class="eyebrow">THE INSTRUMENT</span>
+            <h1>Pantograph</h1>
+          </div>
+          <div class="scale-readout">
+            <div><span>TRANSFER SCALE</span><strong id="scale-value">1.00×</strong></div>
+            <span id="scale-hint">Set the brass arm to the marked ratio.</span>
+          </div>
+          <input id="scale-slider" type="range" min="0.7" max="2.4" step="0.01" value="1" aria-label="Pantograph transfer scale">
+          <div class="scale-ticks" aria-hidden="true"><span>0.7×</span><span>1.5×</span><span>2.4×</span></div>
+
+          <div class="plaster-card">
+            <div class="plaster-label"><span>PLASTER LIFE</span><strong id="timer-value">—</strong></div>
+            <div class="timer-track"><div id="timer-fill" class="timer-fill"></div></div>
+            <p id="timer-caption">Fresh lime waits for your first stroke.</p>
+          </div>
+          <div class="score-card">
+            <div><span>RESTORATION SCORE</span><strong id="score-value">0</strong></div>
+            <div><span>BEST SCORE</span><strong id="best-value">0</strong></div>
+          </div>
+          <div class="control-buttons">
+            <button id="pause-button" class="control-button" type="button">Ⅱ <span>Pause</span></button>
+            <button id="restart-button" class="control-button" type="button">↻ <span>Restart phase</span></button>
+          </div>
+          <div class="key-guide">
+            <span class="eyebrow">STUDIO NOTES</span>
+            <p><kbd>W A S D</kbd> or <kbd>↑ ↓ ← →</kbd> move the stylus</p>
+            <p><kbd>−</kbd> / <kbd>+</kbd> tune scale; focus the slider and use arrow keys</p>
+            <p><kbd>SPACE</kbd> pause · <kbd>R</kbd> restart</p>
+            <p>Drag on the dome to follow the gilded guide.</p>
+          </div>
+        </aside>
+      </section>
+
+      <footer class="footer-note">
+        <span>✦ &nbsp; A MASTERWORK IN THIRTY MOVEMENTS &nbsp; ✦</span>
+        <span id="save-status">Your progress is kept in this browser.</span>
+      </footer>
+      <div id="live-region" class="visually-hidden" aria-live="polite"></div>
+    </main>
+    <script src="game.js"></script>
+  </body>
+</html>
